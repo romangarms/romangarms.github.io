@@ -15,6 +15,39 @@
 
 export const cars = [
   {
+    id: "Z4M",
+    title: "2007 BMW Z4 M Coupe",
+    image: "/images/garage/Z4M.jpeg",
+    images: [
+      "/images/garage/Z4M-2.jpeg",
+      "/images/garage/Z4M-3.jpeg",
+      "/images/garage/Z4M-4.jpeg",
+      "/images/garage/Z4M-5.jpeg",
+      "/images/garage/Z4M-6.jpeg"
+    ],
+    briefInfo: "Track car purchased for my dad and I, now mine. \n 8000+ RPM solves a lot of problems.",
+    description: "8250 RPM, straight six, manual transmission. A dream at the track, fun everywhere else too. \n\n Not looking forward to dealing with the rod bearings.",
+    stats: {
+      power: "340 HP",
+      torque: "260 lb-ft",
+      zeroToSixty: "5.8s",
+      forzaClass: "A 735",
+      topSpeed: "160+ mph",
+      drivetrain: "RWD",
+      transmission: "Manual",
+      status: "Owned",
+      usage: ["Project", "AutoX", "Track"]
+    },
+    mods: [
+      { name: "Remus Exhaust", category: "Engine" },
+      { name: "KW V3 Coilovers", category: "Suspension" },
+      { name: "Continental Sport 02 Tires", category: "Wheels + Tires" },
+      { name: "BBS Wheels", category: "Wheels + Tires" },
+      { name: "StopTech Big Brake Kit", category: "Brakes" },
+      { name: "Carphonics Wireless Carplay Kit", category: "Electronics" },
+    ]
+  },
+  {
     id: "M3TH",
     title: "2023 Mazda 3 Turbo Hatchback",
     image: "/images/garage/M3TH.jpeg",
@@ -31,7 +64,7 @@ export const cars = [
       power: "280 HP",
       torque: "380 lb-ft",
       zeroToSixty: "5.2s",
-      forzaClass: "B 620",
+      forzaClass: "B 665",
       topSpeed: "135 mph",
       drivetrain: "AWD",
       transmission: "Auto",
@@ -43,9 +76,9 @@ export const cars = [
       { name: "Corksport Turbo Inlet Pipe", category: "Engine" },
       { name: "DRTuned Tier 2 Tune", category: "Engine" },
       { name: "Corksport Rear Sway Bar", category: "Suspension" },
-      { name: "Michelin Pilot Sport 4", category: "Wheels + Tires" },
+      { name: "Michelin Pilot Sport 4 (Summer)", category: "Wheels + Tires" },
       { name: "Konig Ultragrams 18x8.5", category: "Wheels + Tires" },
-      { name: "EBC Redstuff Brake Pads", category: "Brakes" },
+      { name: "EBC Yellowstuff Brake Pads", category: "Brakes" },
       { name: "Powerstop Drilled and Slotted Rotors", category: "Brakes" },
       { name: "Motul RBF 600 Brake Fluid", category: "Brakes" },
       { name: "Wireless Carplay Adapter", category: "Electronics" },
@@ -67,10 +100,10 @@ export const cars = [
     briefInfo: "Group project car! 1969 Chevy 307 engine swap. \n T-Tops and a V8 make for a great time.",
     description: "Split the cost between 4 friends, project never ends. T-Tops are fantastic, V8 sounds like a tractor. What more could you want in a $3000 car? \n\n Breaks down with some regularity, but always a cheap fix. Very fun to slide in the rain.",
     stats: {
-      power: "200 HP",
+      power: "230 HP",
       torque: "300 lb-ft",
       zeroToSixty: "7.8s",
-      forzaClass: "D 194",
+      forzaClass: "D 485",
       topSpeed: "??? mph",
       drivetrain: "RWD",
       transmission: "Manual",
@@ -80,40 +113,6 @@ export const cars = [
     mods: [
       { name: "1969 Chevy 307 Engine", category: "Engine" },
       { name: "2 Sets of Rear Wheels", category: "Wheels + Tires" },
-    ]
-  },
-  {
-    id: "Z4M",
-    title: "2007 BMW Z4 M Coupe",
-    image: "/images/garage/Z4M.jpeg",
-    images: [
-      "/images/garage/Z4M-2.jpeg",
-      "/images/garage/Z4M-3.jpeg",
-      "/images/garage/Z4M-4.jpeg",
-      "/images/garage/Z4M-5.jpeg",
-      "/images/garage/Z4M-6.jpeg"
-    ],
-    briefInfo: "Track car purchased for my dad and I, now mine. \n 8000+ RPM solves a lot of problems.",
-    description: "8250 RPM, straight six, manual transmission. A dream at the track, fun everywhere else too. \n\n Not looking forward to dealing with the rod bearings.",
-    stats: {
-      power: "340 HP",
-      torque: "260 lb-ft",
-      zeroToSixty: "5.8s",
-      forzaClass: "A 523",
-      topSpeed: "160+ mph",
-      drivetrain: "RWD",
-      transmission: "Manual",
-      status: "Owned",
-      usage: ["Project", "AutoX", "Track"]
-    },
-    mods: [
-      { name: "Remus Exhaust", category: "Engine" },
-      { name: "Tune", category: "Engine" },
-      { name: "KW V3 Coilovers", category: "Suspension" },
-      { name: "Continental Sport 02 Tires", category: "Wheels + Tires" },
-      { name: "BBS Wheels", category: "Wheels + Tires" },
-      { name: "StopTech Big Brake Kit", category: "Brakes" },
-      { name: "Carphonics Wireless Carplay Kit", category: "Electronics" },
     ]
   },
   {
@@ -132,7 +131,7 @@ export const cars = [
       power: "180 HP",
       torque: "202 lb-ft",
       zeroToSixty: "12.3s",
-      forzaClass: "D 100",
+      forzaClass: "D 210",
       topSpeed: "114 mph",
       drivetrain: "4WD",
       transmission: "Auto",
@@ -157,7 +156,7 @@ export const cars = [
       power: "200 HP",
       torque: "190 lb-ft",
       zeroToSixty: "7.2s",
-      forzaClass: "D 254",
+      forzaClass: "C 505",
       topSpeed: "129 mph",
       drivetrain: "FWD",
       transmission: "Auto",
@@ -168,7 +167,7 @@ export const cars = [
       { name: "Corksport Short Ram Intake + Heatshield", category: "Engine" },
       { name: "DrTuned Tier 1 Tune", category: "Engine" },
       { name: "Progress Rear Sway Bar", category: "Suspension" },
-      { name: "Michelin Pilot Sport 4", category: "Wheels + Tires" },
+      { name: "Michelin Pilot Sport 4 All Season", category: "Wheels + Tires" },
       { name: "Mazda CX5 Wheels", category: "Wheels + Tires" },
       { name: "EBC Redstuff Brake Pads", category: "Brakes" },
       { name: "EBC Brake Rotors", category: "Brakes" },
@@ -193,7 +192,7 @@ export const cars = [
       power: "250 HP",
       torque: "270 lb-ft",
       zeroToSixty: "6.0s",
-      forzaClass: "D 338",
+      forzaClass: "C 545",
       topSpeed: "155 mph",
       drivetrain: "AWD",
       transmission: "Manual",
