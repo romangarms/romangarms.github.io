@@ -1,5 +1,18 @@
 export const projects = [
   {
+    id: "kn5port",
+    title: "kn5port",
+    description: "One-click converter that turns maps from racing games you already own into BeamNG.drive levels. Ports Assetto Corsa tracks with proper road grip and pit spawns, Forza Horizon 1's entire 16 km Colorado open world (towns, night lighting, moving scenery, races as time trials, and its radio stations), and Forza Motorsport 4's circuits (beta).",
+    image: "https://raw.githubusercontent.com/romangarms/kn5port/main/docs/screenshots/fh1/zone_montano_plains.jpg",
+    liveUrl: null,
+    githubUrl: "https://github.com/romangarms/kn5port",
+    downloadUrl: "https://github.com/romangarms/kn5port/releases",
+    tags: ["Game", "Cars", "Programming"],
+    date: "2026-12-02",
+    status: "Active",
+    blogPostUrl: "https://romangarms.com/portfolio/porting-all-of-forza-horizon-1-s-colorado-map-to-beamng-drive-kn5port"
+  },
+  {
     id: "autox-live",
     title: "AutoX Live",
     description: "Free iOS app for autocross timing and results, covering Evergreen Speedway, the Golden Gate Lotus Club, and every event on MyLaps Speedhive. Star yourself and your friends for head-to-head run comparisons and gap charts, get notified the moment new times post, and build your own public or invite-only leaderboards. Apple Watch app included; backed by a FastAPI server wrapping the Speedhive API.",

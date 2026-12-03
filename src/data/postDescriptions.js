@@ -11,6 +11,9 @@
  * sentence or two so it fits the card cleanly.
  */
 const POST_DESCRIPTIONS = {
+  'porting-all-of-forza-horizon-1-s-colorado-map-to-beamng-drive-kn5port':
+    "Porting all 16 km of Forza Horizon 1's Colorado into BeamNG.drive, down to the original tree placement, lightmaps, skyboxes, and radio stations.",
+
   'an-actually-good-autocross-timing-app-and-it-s-free-autox-live':
     "A free autocross timing app for iOS: star yourself and your friends, compare runs head-to-head, and get notified the moment new times are published. Apple Watch app included.",
 
