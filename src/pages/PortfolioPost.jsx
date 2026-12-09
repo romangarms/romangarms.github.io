@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { BloggerRSSClient, BLOGGER_CONFIG } from '../services/bloggerAPI';
 import { resizeBloggerImage } from '../utils/bloggerImages';
+import { normalizePostImages } from '../utils/normalizePostImages';
 import { trackView } from '../services/statsService';
 import Footer from '../components/Footer';
 import Comments from '../components/Comments';
@@ -40,14 +41,6 @@ const getPostThumbnail = (postContent) => {
   return resizeBloggerImage(firstImg.src, 's400');
 };
 
-// Prepare the post body: give headings IDs for scroll targeting, and ask
-// Blogger for image sources that hold up on high-DPI screens. Posts often embed
-// at ~150px, which is half what a 2x display needs. The width/height attributes
-// are left alone, so the layout is unchanged -- only the pixels behind it.
-// 300 is tuned to the ~148px these render at; raising it costs real page weight
-// (the phone screenshots here are PNGs: w300 is ~530KB, w600 is ~1.4MB).
-const IN_POST_IMAGE_SIZE = 'w300';
-
 const preparePostBody = (htmlContent) => {
   if (!htmlContent) return '';
 
@@ -58,10 +51,7 @@ const preparePostBody = (htmlContent) => {
     heading.id = `heading-${index}`;
   });
 
-  doc.querySelectorAll('img').forEach((img) => {
-    const src = img.getAttribute('src');
-    if (src) img.setAttribute('src', resizeBloggerImage(src, IN_POST_IMAGE_SIZE));
-  });
+  normalizePostImages(doc);
 
   return doc.body.innerHTML;
 };

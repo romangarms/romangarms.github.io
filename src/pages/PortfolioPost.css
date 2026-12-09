@@ -299,22 +299,97 @@
   font-size: 0.9em;
 }
 
-.post-content .post-body img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  display: block;
-  margin: 20px 0;
+.post-content .post-body {
+  display: flow-root;
 }
 
-/* Blogger builds a side-by-side image row as several inline <a>/<img> sitting
-   in one centred .separator div. The block display above gave each image its
-   own line, which stacked those rows vertically; keeping them inline restores
-   the row, and it still wraps when the column is too narrow to fit them. */
-.post-content .post-body .separator img {
-  display: inline-block;
-  vertical-align: top;
-  margin: 10px 5px;
+/* Post images are normalized by utils/normalizePostImages.js; only the shapes
+   it produces are styled here. Keep the size limits in sync with its constants. */
+.post-content .post-body .post-figure {
+  --ar: 1.5;
+  width: min(100%, calc(480px * var(--ar)));
+  margin: 28px auto;
+}
+
+.post-content .post-body .post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto var(--ar);
+  margin: 0;
+  border-radius: 8px;
+}
+
+.post-content .post-body .post-figure a {
+  display: block;
+  border-bottom: none;
+}
+
+.post-content .post-body .post-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-secondary) !important;
+}
+
+.post-content .post-body .post-figure.float-left,
+.post-content .post-body .post-float-stack.float-left {
+  float: left;
+  margin: 6px 28px 16px 0;
+}
+
+.post-content .post-body .post-figure.float-right,
+.post-content .post-body .post-float-stack.float-right {
+  float: right;
+  margin: 6px 0 16px 28px;
+}
+
+.post-content .post-body .post-figure.float-left,
+.post-content .post-body .post-figure.float-right {
+  width: min(45%, 360px, calc(400px * var(--ar)));
+}
+
+.post-content .post-body .post-float-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(45%, 360px);
+}
+
+.post-content .post-body .post-float-stack .post-figure {
+  width: 100%;
+  margin: 0;
+}
+
+/* flex-grow proportional to aspect ratio keeps every image in a row the same
+   height; max-width caps that height so tall phone screenshots stay small. */
+.post-content .post-body .post-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.post-content .post-body .post-row .post-figure {
+  flex: var(--ar) 1 0;
+  min-width: 0;
+  max-width: calc(420px * var(--ar));
+  width: auto;
+  margin: 0;
+}
+
+.post-content .post-body .post-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.post-content .post-body .post-grid .post-figure {
+  width: auto;
+  margin: 0;
 }
 
 .post-content .post-body p {
@@ -385,18 +460,6 @@
 .post-content .post-body table th {
   background: var(--bg-elevated);
   font-weight: 600;
-}
-
-.post-content .post-body table:has(img) {
-  width: fit-content;
-  max-width: 100%;
-  text-align: center;
-}
-
-.post-content .post-body table:has(img) td {
-  text-align: center;
-  border: none;
-  padding: 5px 0;
 }
 
 /* Responsive Design */
@@ -484,23 +547,27 @@
     display: none;
   }
 
-  /* Remove float from Blogger image containers on mobile - display as block above text */
-  .post-content .post-body table,
-  .post-content .post-body .separator,
-  .post-content .post-body .separator a {
-    float: none !important;
-    clear: both !important;
-    display: block;
-    width: 100% !important;
-    margin: 20px auto !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+  .post-content .post-body .post-figure.float-left,
+  .post-content .post-body .post-figure.float-right,
+  .post-content .post-body .post-float-stack {
+    float: none;
+    width: min(100%, calc(480px * var(--ar, 1.5)));
+    margin: 24px auto;
   }
 
-  .post-content .post-body table img,
-  .post-content .post-body .separator img {
+  .post-content .post-body .post-float-stack {
     width: 100%;
-    height: auto;
+  }
+
+  .post-content .post-body .post-float-stack .post-figure {
+    width: min(100%, calc(480px * var(--ar)));
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .post-content .post-body .post-grid {
+    grid-template-columns: 1fr;
   }
 }
 
