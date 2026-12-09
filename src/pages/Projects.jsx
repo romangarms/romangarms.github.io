@@ -126,6 +126,7 @@ const fetchStars = async (githubUrl) => {
 // the request goes through the matching Vite proxy instead (vite.config.js).
 const DEV_PROXIES = {
   'https://autox.romangarms.com': '/api/autox',
+  'https://mini.romangarms.com': '/api/wherehaveibeen',
 };
 
 const requestUrl = (url) => {

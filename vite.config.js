@@ -37,6 +37,12 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/autox/, ''),
         secure: true
+      },
+      '/api/wherehaveibeen': {
+        target: 'https://mini.romangarms.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/wherehaveibeen/, ''),
+        secure: true
       }
     }
   }

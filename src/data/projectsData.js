@@ -84,7 +84,12 @@ export const projects = [
     tags: ["Programming"],
     date: "2024-11-25",
     status: "Active",
-    blogPostUrl: "https://romangarms.com/portfolio/programming-a-forza-horizon-style-map-tracker-wherehaveibeen"
+    blogPostUrl: "https://romangarms.com/portfolio/programming-a-forza-horizon-style-map-tracker-wherehaveibeen",
+    userCount: {
+      url: "https://mini.romangarms.com/api/stats",
+      field: "users",
+      label: "users"
+    }
   },
   {
     id: "ultimate-tic-tac-toe",
