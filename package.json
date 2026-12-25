@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@iconify/react": "^6.0.2",
-    "firebase": "^12.7.0",
+    "firebase": "^13.5.1",
     "framer-motion": "^12.23.24",
     "gh-pages": "^6.3.0",
     "prop-types": "^15.8.1",
